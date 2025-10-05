@@ -5,7 +5,12 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Components/BoxComponent.h" // Module 2
+#include "NiagaraFunctionLibrary.h" // Module 3
+#include "NiagaraComponent.h" // Module 3
 #include "CubeDMIMod.generated.h"
+
+
+class UNiagaraSystem; // Module 3
 
 UCLASS()
 class MCLEANPROJECT_API ACubeDMIMod : public AActor
@@ -38,6 +43,10 @@ public:
 
 	UPROPERTY()
 		UMaterialInstanceDynamic* dmiMat;
+
+	// Module 3
+	UPROPERTY(EditAnywhere)
+		UNiagaraSystem* colorP;
 
 	// Module 2
 	// Overlap Event

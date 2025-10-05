@@ -6,6 +6,8 @@
 #include "Kismet/KismetMathLibrary.h" //Module 2
 #include "Components/DecalComponent.h" //Module 2
 #include "Kismet/GameplayStatics.h" //Module 2
+#include "NiagaraFunctionLibrary.h" // Module 3
+#include "NiagaraComponent.h" // Module 3
 
 AMcLeanProjectProjectile::AMcLeanProjectProjectile() 
 {

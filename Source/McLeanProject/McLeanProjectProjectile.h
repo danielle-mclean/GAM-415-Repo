@@ -6,8 +6,10 @@
 #include "GameFramework/Actor.h"
 #include "McLeanProjectProjectile.generated.h"
 
+
 class USphereComponent;
 class UProjectileMovementComponent;
+class UNiagaraSystem; // Module 3
 
 UCLASS(config=Game)
 class AMcLeanProjectProjectile : public AActor
@@ -37,6 +39,10 @@ class AMcLeanProjectProjectile : public AActor
 
 	UPROPERTY()
 		UMaterialInstanceDynamic* dmiMat;
+
+	// Module 3
+	UPROPERTY(EditAnywhere)
+		UNiagaraSystem* colorP;
 
 public:
 	AMcLeanProjectProjectile();

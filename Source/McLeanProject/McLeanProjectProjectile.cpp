@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h" //Module 2
 #include "NiagaraFunctionLibrary.h" // Module 3
 #include "NiagaraComponent.h" // Module 3
+#include "PerlinProc.h" // Module 4
 
 AMcLeanProjectProjectile::AMcLeanProjectProjectile() 
 {
@@ -74,5 +75,12 @@ void AMcLeanProjectProjectile::OnHit(UPrimitiveComponent* HitComp, AActor* Other
 
 		MatInstance->SetVectorParameterValue("Color", randColor);
 		MatInstance->SetScalarParameterValue("Frame", frameNum);
+
+		// Module 4
+		APerlinProc* procTerrain = Cast<APerlinProc>(OtherActor);
+
+		if (procTerrain) {
+			procTerrain->AlterMesh(Hit.ImpactPoint);
+		}
 	}
 }

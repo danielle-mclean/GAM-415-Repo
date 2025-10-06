@@ -30,12 +30,18 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	// Module 4 x3
+	// Module 4 x5
 	UPROPERTY(EditAnywhere)
 		TArray<FVector> Vertices;
 
 	UPROPERTY(EditAnywhere)
 		TArray<int> Triangles;
+
+	UPROPERTY(EditAnywhere)
+		TArray<FVector2D> UV0;
+
+	UPROPERTY(EditAnywhere)
+		UMaterialInterface* PlaneMat;
 
 	UFUNCTION()
 		void CreateMesh();

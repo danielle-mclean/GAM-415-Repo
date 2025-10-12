@@ -6,6 +6,7 @@
 #include "Kismet/KismetMathLibrary.h" // Module 2
 #include "NiagaraFunctionLibrary.h" // Module 3
 #include "NiagaraComponent.h" // Module 3
+#include "Portals.h"
 
 
 // Sets default values

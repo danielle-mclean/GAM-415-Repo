@@ -7,6 +7,7 @@
 #include "Components/SceneCaptureComponent2D.h" // Module 5
 #include "Engine/TextureRenderTarget2D.h" // Module 5
 #include "Components/BoxComponent.h" // Module 5
+#include "Components/ArrowComponent.h" // Module 5
 #include "Portals.generated.h"
 
 class McLeanProjectCharacter; // Module 5
@@ -34,6 +35,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		USceneCaptureComponent2D* sceneCapture;
+
+	UPROPERTY(EditAnywhere)
+		UArrowComponent* rootArrow;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		UTextureRenderTarget2D* renderTarget;

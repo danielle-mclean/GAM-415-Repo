@@ -15,10 +15,12 @@ APortals::APortals()
 	mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 	boxComp = CreateDefaultSubobject<UBoxComponent>("Box Comp");
 	sceneCapture = CreateDefaultSubobject<USceneCaptureComponent2D>("Capture");
+	rootArrow = CreateDefaultSubobject<UArrowComponent>("Root Arrow");
 
 	RootComponent = boxComp;
 	mesh->SetupAttachment(boxComp);
 	sceneCapture->SetupAttachment(mesh);
+	rootArrow->SetupAttachment(RootComponent);
 
 	mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
 }
@@ -30,7 +32,8 @@ void APortals::BeginPlay()
 	
 	// Module 5 x2
 	boxComp->OnComponentBeginOverlap.AddDynamic(this, &APortals::OnOverlapBegin);
-	mesh->SetHiddenInSceneCapture(true);
+	//mesh->SetHiddenInSceneCapture(true);
+	//mesh->bCastStaticShadow(false);
 
 	// Module 5
 	if (mat) {
@@ -54,7 +57,7 @@ void APortals::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Other
 		if (OtherPortal) {
 			if (!playerChar->isTeleporting) {
 				playerChar->isTeleporting = true;
-				FVector loc = OtherPortal->GetActorLocation();
+				FVector loc = OtherPortal->rootArrow->GetComponentLocation();
 				playerChar->SetActorLocation(loc);
 
 				FTimerHandle TimerHandle;
